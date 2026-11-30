@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tuiharness"
+version = "0.1.0"
+description = "High-performance Terminal UI, Shimmer Wave & Cybernetic Cockpit for Autonomous AI Agents."
+readme = "README.md"
+authors = [
+    { name = "TUIHarness Core Team", email = "core@edgemind.dev" }
+]
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: User Interfaces",
+    "Topic :: Terminals",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = [
+    "tui",
+    "terminal-ui",
+    "ai-agents",
+    "shimmer",
+    "spinners",
+    "markdown",
+    "katex",
+    "cli",
+    "cyberpunk",
+    "frontierharness",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tuiharness = "tuiharness.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/VikasPatel22/tuiharness"
+Repository = "https://github.com/VikasPatel22/tuiharness"
+"Bug Tracker" = "https://github.com/VikasPatel22/tuiharness/issues"

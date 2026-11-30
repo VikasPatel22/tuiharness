@@ -15,6 +15,12 @@ from tuiharness import (
     StreamRenderer,
     StatusHUD,
     AudioHUD,
+    ThinkingBox,
+    ThinkingContext,
+    Table,
+    Panel,
+    MetricsCard,
+    Prompt,
     hex_to_rgb,
     lerp_color,
     style,
@@ -119,15 +125,98 @@ class TestTUIHarness(unittest.TestCase):
         self.assertIn("Explorer Phase", rendered)
         self.assertIn("Read main.py", rendered)
 
-    def test_diff_viewer(self):
+    def test_diff_viewer_and_modes(self):
         old_code = "line 1\nline 2\nline 3"
         new_code = "line 1\nline 2 modified\nline 3\nline 4"
-        diff_str = self.tui.diff("example.py", old_code, new_code)
 
-        self.assertIn("example.py", diff_str)
-        self.assertIn("+2", diff_str)
-        self.assertIn("-1", diff_str)
-        self.assertIn("line 2 modified", diff_str)
+        # Unified diff
+        diff_str = self.tui.diff("example.py", old_code, new_code)
+        clean_diff = strip_ansi(diff_str)
+        self.assertIn("example.py", clean_diff)
+        self.assertIn("+2", clean_diff)
+        self.assertIn("-1", clean_diff)
+        self.assertIn("line 2 modified", clean_diff)
+
+        # Side by side diff
+        sbs_str = self.tui.diff("example.py", old_code, new_code, side_by_side=True)
+        self.assertIn("Side-by-Side", sbs_str)
+        self.assertIn("ORIGINAL", sbs_str)
+        self.assertIn("PROPOSED", sbs_str)
+
+        # Git patch parsing
+        patch = (
+            "diff --git a/app.py b/app.py\n"
+            "--- a/app.py\n"
+            "+++ b/app.py\n"
+            "@@ -1,3 +1,3 @@\n"
+            " line 1\n"
+            "-line 2\n"
+            "+line 2 modified\n"
+            " line 3\n"
+        )
+        parsed = self.tui.diff_engine.parse_and_render_patch(patch)
+        clean_parsed = strip_ansi(parsed)
+        self.assertIn("app.py", clean_parsed)
+        self.assertIn("line 2 modified", clean_parsed)
+
+        # Live git diff call
+        git_diff_res = self.tui.git_diff()
+        self.assertTrue(len(git_diff_res) > 0)
+
+    def test_thinking_box(self):
+        box = ThinkingBox()
+        rendered = box.render(
+            "Analyzing memory requirements...",
+            title="Reasoning Step",
+            duration_s=0.45,
+            token_count=82,
+            collapsed=False,
+        )
+        self.assertIn("Reasoning Step", rendered)
+        self.assertIn("0.45s", rendered)
+        self.assertIn("82 tokens", rendered)
+
+        collapsed = box.render("Quiet thoughts", collapsed=True)
+        self.assertIn("(collapsed)", collapsed)
+
+    def test_table(self):
+        tbl = self.tui.table(headers=["ID", "Task", "Status"], border_style="rounded")
+        tbl.add_row("1", "Parse AST", "OK")
+        tbl.add_row("2", "Generate Patch", "OK")
+        out = tbl.render()
+        self.assertIn("Parse AST", out)
+        self.assertIn("Generate Patch", out)
+
+        # Ascii table
+        tbl_ascii = Table(headers=["A", "B"], border_style="ascii")
+        tbl_ascii.add_row("x", "y")
+        out_ascii = tbl_ascii.render()
+        self.assertIn("+", out_ascii)
+        self.assertIn("|", out_ascii)
+
+    def test_panel_and_metrics(self):
+        card = self.tui.metrics(
+            model="gpt-4o",
+            latency_s=1.2,
+            prompt_tokens=500,
+            completion_tokens=150,
+            cost_usd=0.003,
+            cache_hit_rate=0.75,
+        )
+        clean_card = strip_ansi(card)
+        self.assertIn("Agent Telemetry [gpt-4o]", clean_card)
+        self.assertIn("Latency:            1.20s", clean_card)
+        self.assertIn("Total Tokens:       650", clean_card)
+        self.assertIn("$0.00300", clean_card)
+
+    def test_prompt_non_interactive(self):
+        prompt = Prompt()
+        # In non-interactive or non-tty environments, select returns default_index
+        idx = prompt.select("Choose mode", ["Mode A", "Mode B", "Mode C"], default_index=1)
+        self.assertEqual(idx, 1)
+
+        multi = prompt.multiselect("Choose multiple", ["A", "B", "C"], defaults=[0, 2])
+        self.assertEqual(multi, [0, 2])
 
     def test_stream_renderer(self):
         tokens = ["This ", "is ", "a ", "stream ", "test."]

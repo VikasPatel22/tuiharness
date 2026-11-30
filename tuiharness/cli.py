@@ -2,9 +2,12 @@
 
 Usage:
     tuiharness demo
+    tuiharness diff [--staged] [--side-by-side] [--dir <path>]
     tuiharness spinners
     tuiharness shimmer
     tuiharness themes
+    tuiharness table
+    tuiharness metrics
     tuiharness benchmark
 """
 
@@ -27,21 +30,32 @@ def run_demo() -> None:
     # 1. Shimmer Wave Animation
     print(style("1. Shimmer Wave Animation (24-bit TrueColor gradient):", fg=tui.theme.h2, bold=True))
     with tui.shimmer("Synthesizing multi-step reasoning plan across code repositories..."):
-        time.sleep(2.0)
+        time.sleep(1.5)
     print()
 
     # 2. Curated Spinners
     print(style("2. Spinners Showcase:", fg=tui.theme.h2, bold=True))
     with tui.spinner("dots", "Explorer scanning file tree..."):
-        time.sleep(1.0)
+        time.sleep(0.8)
     with tui.spinner("quantum", "Compiling AST mutation graph..."):
-        time.sleep(1.0)
+        time.sleep(0.8)
     with tui.spinner("cyber_hex", "LoopCircuit monitoring tool cycle..."):
-        time.sleep(1.0)
+        time.sleep(0.8)
     print()
 
-    # 3. Reactive Step Execution Tree
-    print(style("3. Reactive Agent Triad Execution Tree:", fg=tui.theme.h2, bold=True))
+    # 3. Agent Reasoning & Thinking Block
+    print(style("3. Agent Chain-of-Thought (CoT) & Reasoning Block:", fg=tui.theme.h2, bold=True))
+    thought = (
+        "Analyzing AST diff for boundary conditions...\n"
+        "Identified potential IndexError in buffer indexing when size == 0.\n"
+        "Synthesizing clamp guard: max(0, min(size - 1, idx)).\n"
+        "Verifying zero hallucination invariants with GroundAnchor engine."
+    )
+    print(tui.thinking(thought, duration_s=1.24, token_count=186))
+    print()
+
+    # 4. Reactive Step Execution Tree
+    print(style("4. Reactive Agent Triad Execution Tree:", fg=tui.theme.h2, bold=True))
     tree = tui.tree("Refactoring Engine Microservice")
     exp = tree.add("Scan Repository Files", status="done", elapsed="42ms", role="explorer")
     exp.add_child("main.py (Read AST)", status="done", elapsed="12ms")
@@ -52,15 +66,41 @@ def run_demo() -> None:
     print(tree.render())
     print()
 
-    # 4. Surgical Diff Viewer
-    print(style("4. Surgical Diff Viewer:", fg=tui.theme.h2, bold=True))
-    old_code = "def start_server():\n    host = '127.0.0.1'\n    port = 8080\n    return host, port"
-    new_code = "def start_server():\n    host = '0.0.0.0'\n    port = 9000\n    # Security hardened\n    return host, port"
+    # 5. Surgical Diff Viewer (Intraline Word Highlight)
+    print(style("5. Surgical Diff Viewer (Intraline Highlights):", fg=tui.theme.h2, bold=True))
+    old_code = "def start_server(host: str = '127.0.0.1', port: int = 8080) -> None:\n    return run(host, port)"
+    new_code = "def start_server(host: str = '0.0.0.0', port: int = 9000, secure: bool = True) -> None:\n    return run(host, port)"
     print(tui.diff("server/main.py", old_code, new_code))
     print()
 
-    # 5. Markdown with KaTeX Math Formulation
-    print(style("5. GitHub Markdown with Embedded KaTeX Math:", fg=tui.theme.h2, bold=True))
+    # 6. Side-by-Side Diff Viewer
+    print(style("6. Side-by-Side Split Diff Viewer:", fg=tui.theme.h2, bold=True))
+    print(tui.diff("server/main.py", old_code, new_code, side_by_side=True, width=90))
+    print()
+
+    # 7. Cybernetic Table
+    print(style("7. Cybernetic Agent Roster Table:", fg=tui.theme.h2, bold=True))
+    table = tui.table(headers=["Agent Role", "Subsystem", "Latency", "Status"], border_style="rounded", zebra=True)
+    table.add_row("Explorer", "AST Parser", "42ms", style("ONLINE", fg=tui.theme.success, bold=True))
+    table.add_row("Implementer", "Diff Engine", "15ms", style("BUSY", fg=tui.theme.warning, bold=True))
+    table.add_row("Verifier", "GroundAnchor", "4ms", style("STANDBY", fg=tui.theme.accent))
+    print(table.render())
+    print()
+
+    # 8. Telemetry Metrics Card
+    print(style("8. LLM Telemetry Card:", fg=tui.theme.h2, bold=True))
+    print(tui.metrics(
+        model="claude-3-7-sonnet",
+        latency_s=1.85,
+        prompt_tokens=1420,
+        completion_tokens=480,
+        cost_usd=0.0114,
+        cache_hit_rate=0.88,
+    ))
+    print()
+
+    # 9. Markdown with KaTeX Math Formulation
+    print(style("9. GitHub Markdown with Embedded KaTeX Math:", fg=tui.theme.h2, bold=True))
     md_sample = """
 # Neural Harmonic Formulation
 The acoustic pitch modulation is governed by:
@@ -78,14 +118,47 @@ $$ \\Delta F_0 = \\sum_{i=1}^N [ \\alpha_i \\cdot \\sqrt{\\theta_i} ] + \\lambda
     tui.print_markdown(md_sample)
     print()
 
-    # 6. Status HUD and Audio Waveform
-    print(style("6. Cybernetic Status HUD & Audio Waveform:", fg=tui.theme.h2, bold=True))
+    # 10. Status HUD and Audio Waveform
+    print(style("10. Cybernetic Status HUD & Audio Waveform:", fg=tui.theme.h2, bold=True))
     print(tui.hud(steps="4/25", cost="$0.02", memory="14.2 MB", circuit="NORMAL", grounded="99.8%"))
     print()
     amplitudes = [0.1, 0.3, 0.6, 0.9, 1.0, 0.8, 0.5, 0.2, 0.4, 0.7, 0.95, 0.6, 0.3, 0.1]
     print(f"  {tui.waveform(amplitudes, title='EdgeMind-Voice Output Stream')}")
     print()
     print(style("✔ Demo Completed Successfully!", fg=tui.theme.success, bold=True))
+
+
+def run_git_diff_cli(staged: bool = False, side_by_side: bool = False, repo_dir: str = ".") -> None:
+    """Run live git diff inspection in terminal."""
+    tui = TUIHarness(theme="cyberpunk")
+    diff_text = tui.git_diff(repo_dir=repo_dir, staged=staged, side_by_side=side_by_side)
+    print(diff_text)
+
+
+def run_table_demo() -> None:
+    """Showcase different table border styles."""
+    tui = TUIHarness(theme="cyberpunk")
+    print(f"\n{style('=== Cybernetic Border Styles ===', fg=tui.theme.h1, bold=True)}\n")
+    for b_style in ["rounded", "double", "heavy", "ascii", "minimal"]:
+        print(style(f"Border Style: {b_style}", fg=tui.theme.subheads, bold=True))
+        t = tui.table(["Column A", "Column B", "Status"], border_style=b_style)
+        t.add_row("Metric Alpha", "14.2", "PASS")
+        t.add_row("Metric Beta", "89.7", "PASS")
+        print(t.render())
+        print()
+
+
+def run_metrics_demo() -> None:
+    """Showcase LLM telemetry metrics."""
+    tui = TUIHarness(theme="cyberpunk")
+    print(tui.metrics(
+        model="gemini-2.5-pro",
+        latency_s=0.92,
+        prompt_tokens=4200,
+        completion_tokens=650,
+        cost_usd=0.0078,
+        cache_hit_rate=0.94,
+    ))
 
 
 def list_spinners() -> None:
@@ -140,19 +213,33 @@ def run_benchmark() -> None:
 def main() -> None:
     """CLI entrypoint dispatcher."""
     parser = argparse.ArgumentParser(description="TUIHarness: Terminal UI & Shimmer Engine for Autonomous AI Agents")
-    parser.add_argument("command", nargs="?", default="demo", choices=["demo", "spinners", "shimmer", "themes", "benchmark"])
+    parser.add_argument(
+        "command",
+        nargs="?",
+        default="demo",
+        choices=["demo", "diff", "git-diff", "spinners", "shimmer", "themes", "table", "metrics", "benchmark"],
+    )
+    parser.add_argument("--staged", action="store_true", help="Inspect git staged changes")
+    parser.add_argument("--side-by-side", action="store_true", help="Render diff in side-by-side mode")
+    parser.add_argument("--dir", default=".", help="Repository directory (default: .)")
     args = parser.parse_args()
 
     if args.command == "demo":
         run_demo()
+    elif args.command in ("diff", "git-diff"):
+        run_git_diff_cli(staged=args.staged, side_by_side=args.side_by_side, repo_dir=args.dir)
     elif args.command == "spinners":
         list_spinners()
     elif args.command == "shimmer":
         tui = TUIHarness()
         with tui.shimmer("Testing cybernetic gradient shimmer wave..."):
-            time.sleep(3.0)
+            time.sleep(2.0)
     elif args.command == "themes":
         list_themes()
+    elif args.command == "table":
+        run_table_demo()
+    elif args.command == "metrics":
+        run_metrics_demo()
     elif args.command == "benchmark":
         run_benchmark()
 

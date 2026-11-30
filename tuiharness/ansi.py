@@ -19,8 +19,8 @@ _TRUECOLOR_SUPPORTED = False
 
 
 def init_terminal() -> bool:
-    """
-    Initialize terminal for ANSI escape codes and 24-bit TrueColor.
+    """Initialize terminal for ANSI escape codes and 24-bit TrueColor.
+
     On Windows 10/11, enables ENABLE_VIRTUAL_TERMINAL_PROCESSING.
     """
     global _TRUECOLOR_CHECKED, _TRUECOLOR_SUPPORTED
@@ -107,7 +107,7 @@ BLINK = "\033[5m"
 INVERT = "\033[7m"
 STRIKE = "\033[9m"
 
-# Cursor primitives
+# Cursor escape sequence constants
 HIDE_CURSOR = "\033[?25l"
 SHOW_CURSOR = "\033[?25h"
 CLEAR_LINE = "\033[2K\r"
@@ -118,6 +118,36 @@ CURSOR_FORWARD = lambda n=1: f"\033[{n}C"
 CURSOR_BACK = lambda n=1: f"\033[{n}D"
 CURSOR_TO_COL = lambda col=1: f"\033[{col}G"
 CURSOR_POS = lambda row=1, col=1: f"\033[{row};{col}H"
+
+
+def cursor_up(n: int = 1) -> None:
+    """Move cursor up n lines and flush output."""
+    sys.stdout.write(f"\033[{n}A")
+    sys.stdout.flush()
+
+
+def cursor_down(n: int = 1) -> None:
+    """Move cursor down n lines and flush output."""
+    sys.stdout.write(f"\033[{n}B")
+    sys.stdout.flush()
+
+
+def clear_line() -> None:
+    """Clear current terminal line and carriage return."""
+    sys.stdout.write(CLEAR_LINE)
+    sys.stdout.flush()
+
+
+def hide_cursor() -> None:
+    """Hide terminal cursor."""
+    sys.stdout.write(HIDE_CURSOR)
+    sys.stdout.flush()
+
+
+def show_cursor() -> None:
+    """Show terminal cursor."""
+    sys.stdout.write(SHOW_CURSOR)
+    sys.stdout.flush()
 
 
 def style(

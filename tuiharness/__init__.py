@@ -1,6 +1,4 @@
-"""
-TUIHarness: Terminal User Interface, Shimmer Wave & Cybernetic Cockpit for Autonomous AI Agents.
-"""
+"""TUIHarness: Terminal User Interface, Shimmer Wave & Cybernetic Cockpit for Autonomous AI Agents."""
 
 from __future__ import annotations
 
@@ -16,6 +14,10 @@ from .components.diff_viewer import DiffViewer
 from .components.tree import StepTree, TreeNode
 from .components.stream_renderer import StreamRenderer
 from .components.hud import StatusHUD, AudioHUD
+from .components.thinking import ThinkingBox, ThinkingContext
+from .components.table import Table, BORDER_STYLES
+from .components.panel import Panel, MetricsCard
+from .components.prompt import Prompt
 
 __version__ = "0.1.0"
 __author__ = "TUIHarness Core Team"
@@ -42,6 +44,13 @@ __all__ = [
     "StreamRenderer",
     "StatusHUD",
     "AudioHUD",
+    "ThinkingBox",
+    "ThinkingContext",
+    "Table",
+    "BORDER_STYLES",
+    "Panel",
+    "MetricsCard",
+    "Prompt",
     "style",
     "fg_color",
     "bg_color",

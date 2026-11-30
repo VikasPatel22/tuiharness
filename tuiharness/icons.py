@@ -21,14 +21,19 @@ class Icons:
 
     # Status indicators
     SUCCESS = "✔" if _supports_utf8() else "[OK]"
+    CHECK = "✔" if _supports_utf8() else "[OK]"
     RUNNING = "◐" if _supports_utf8() else "[*]"
     PENDING = "○" if _supports_utf8() else "[-]"
     ERROR = "✖" if _supports_utf8() else "[X]"
+    CROSS = "✖" if _supports_utf8() else "[X]"
     WARNING = "⚠" if _supports_utf8() else "[!]"
     SKIPPED = "↷" if _supports_utf8() else "[~]"
     INFO = "ℹ" if _supports_utf8() else "[i]"
 
-    # Agent Cognitive Triad roles
+    # Agent Cognitive Triad roles & AI icons
+    ROBOT = "🤖" if _supports_utf8() else "[AI]"
+    THINKING = "🧠" if _supports_utf8() else "[THINK]"
+    PULSE = "⚡" if _supports_utf8() else "~"
     EXPLORER = "🧭" if _supports_utf8() else "[EXP]"
     IMPLEMENTER = "⚡" if _supports_utf8() else "[IMP]"
     VERIFIER = "🛡️" if _supports_utf8() else "[VER]"
